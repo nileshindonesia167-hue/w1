@@ -266,7 +266,7 @@
 }
 
 .hero-headline {
-  font-size: clamp(14px, 4.8vw, 72px);
+  font-size: clamp(36px, 4.8vw, 72px);
   letter-spacing: -0.04em;
   line-height: 1.0;
   margin-bottom: clamp(16px, 2.5vh, 28px);
@@ -1292,6 +1292,15 @@
     --container-px: clamp(24px, 4vw, 48px);
   }
 
+  .hero-headline {
+    font-size: clamp(38px, 6.5vw, 56px) !important;
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    line-height: 1.1 !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
   .service-block {
     grid-template-columns: 1fr;
     gap: clamp(24px, 3vh, 40px);
@@ -1353,10 +1362,6 @@
     gap: 12px;
   }
 
-  #about-reel-section {
-    display: none !important;
-  }
-
   .bb-tags-row {
     animation: bb-tags-scroll 18s linear infinite;
     flex-wrap: nowrap;
@@ -1397,6 +1402,16 @@
   :root {
     --nav-height: 52px;
     --container-px: 20px;
+  }
+
+  .hero-headline {
+    font-size: clamp(32px, 9vw, 42px) !important;
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    line-height: 1.15 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 0.15em !important;
   }
 
   /* ── Announcement strip: pill style on mobile ── */
@@ -1459,51 +1474,9 @@
     cursor: pointer !important;
   }
 
-  /* Mobile hero CTA — visible on mobile */
+  /* Mobile hero CTA — hidden */
   .hero-mobile-cta {
-    display: flex !important;
-    gap: 12px !important;
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-    margin-top: 28px !important;
-    pointer-events: auto !important;
-  }
-
-  .hero-mobile-cta a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    border-radius: 50px;
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.35s var(--ease-smooth);
-  }
-
-  .hero-mobile-cta .btn-primary {
-    background: var(--blue);
-    color: #fff;
-    border: none;
-    box-shadow: 0 8px 32px rgba(61, 61, 255, 0.35);
-  }
-
-  .hero-mobile-cta .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 40px rgba(61, 61, 255, 0.45);
-  }
-
-  .hero-mobile-cta .btn-secondary {
-    background: rgba(0,0,0,0.06);
-    color: rgba(0,0,0,0.7);
-    border: 1px solid rgba(0,0,0,0.1);
-  }
-
-  .hero-mobile-cta .btn-secondary:hover {
-    background: rgba(0,0,0,0.1);
+    display: none !important;
   }
 
   /* ── Home reel section — mobile ── */
@@ -2233,10 +2206,10 @@
 }
 
 /* ========================================
-   BLINK / BUILD / BOOM — MOBILE STICKY STACK
+   BLINK / BUILD / BOOM — MOBILE & TABLET STICKY STACK
    Overrides earlier mobile rules (placed last so !important wins)
    ======================================== */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
 
   /* Each card sticks at top and the next slides over it */
   #section-blink,
@@ -3124,10 +3097,6 @@ body.bb-card-hint-seen .info-card .info-card-content::after {
 
   .bb-card {
     min-height: 280px;
-  }
-
-  #about-reel-section {
-    display: none !important;
   }
 
   .bb-tags-row {

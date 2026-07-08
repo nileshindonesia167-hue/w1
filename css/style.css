@@ -372,13 +372,21 @@ select {
 
 /* ── ABOUT PAGE REEL SECTION ── */
 .about-reel-section {
-  position: relative;
+  position: sticky;
+  top: 0;
   height: 100vh;
-  background: #080808;
+  background: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
+  z-index: 15;
+}
+
+.about-reel-spacer {
+  height: 900px;
+  pointer-events: none;
+  background: transparent;
 }
 
 .about-reel-inner {
@@ -456,6 +464,9 @@ select {
   transform: translateY(-50%);
   pointer-events: none;
   z-index: 0;
+}
+#about-reel-section .reel-h-line {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* ── OSMO-style circular tick ring ── */
@@ -542,25 +553,7 @@ select {
   }
 }
 
-/* Mobile: static 16:9 video, no animation */
-@media (max-width: 768px) {
-  #about-reel-section {
-    height: 56.25vw;
-    overflow: hidden;
-  }
-  #about-reel-section .about-reel-inner {
-    display: none;
-  }
-  #about-card {
-    position: relative !important;
-    width: 100% !important;
-    height: 56.25vw !important;
-    top: auto !important;
-    left: auto !important;
-    border-radius: 0 !important;
-    opacity: 1 !important;
-  }
-}
+
 
 /* 4‑reel video grid in fullscreen card */
 .reel-grid {
@@ -1269,45 +1262,7 @@ body.nav-open .ticker-wrap {
 
   /* CTA buttons shown on mobile below the pills */
   .hero-mobile-cta {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 24px;
-    pointer-events: all;
-  }
-
-  .hero-mobile-cta .btn-primary,
-  .hero-mobile-cta .btn-secondary {
-    padding: 12px 24px;
-    font-size: 13px;
-    font-weight: 700;
-    border-radius: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .hero-mobile-cta .btn-primary {
-    background: var(--blue);
-    color: #fff;
-    box-shadow: 0 4px 18px rgba(61, 61, 255, 0.35);
-  }
-
-  .hero-mobile-cta .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(61, 61, 255, 0.5);
-  }
-
-  .hero-mobile-cta .btn-secondary {
-    background: rgba(0, 0, 0, 0.06);
-    color: var(--black);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-  }
-
-  .hero-mobile-cta .btn-secondary:hover {
-    background: rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
+    display: none !important;
   }
 
 
@@ -5721,9 +5676,9 @@ body.bb-flip-hint-seen .flip-tap-hint {
   color: rgba(61, 61, 255, 0.15);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .proj-card {
-    width: clamp(100px, 28vw, 140px);
+    width: clamp(140px, 26vw, 190px);
   }
   .proj-row--left-scroll,
   .proj-row--right-scroll {

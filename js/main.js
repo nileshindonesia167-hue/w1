@@ -396,9 +396,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Parallax Scroll-Driven Animation ──
   const parallaxSections = document.querySelectorAll('.parallax-word-section');
-  if (parallaxSections.length) {
+  if (parallaxSections.length && window.innerWidth > 1024) {
     {
-      // ── Desktop: pin + card-rotation + image parallax (now runs on all screens) ──
+      // ── Desktop: pin + card-rotation + image parallax (now runs on all screens > 1024px) ──
       parallaxSections.forEach((section, i) => {
         gsap.set(section, { zIndex: i + 1 });
 
@@ -455,19 +455,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── OSMO-style reel ring: circle + 36 tick marks ──
-  const ringSvg = document.getElementById('reel-ring');
-  if (ringSvg) {
+  document.querySelectorAll('.reel-ring-svg').forEach(ringSvg => {
+    const isAbout = ringSvg.id === 'about-reel-ring';
+    const strokeColor = isAbout ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.09)';
     const r = 200, tickLen = 8, numTicks = 36;
-    let markup = `<circle cx="0" cy="0" r="${r}" fill="none" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>`;
+    let markup = `<circle cx="0" cy="0" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="1"/>`;
     for (let i = 0; i < numTicks; i++) {
       const angle = (i * 360 / numTicks) * Math.PI / 180;
       const cos = Math.cos(angle), sin = Math.sin(angle);
       const x1 = (cos * (r - tickLen)).toFixed(2), y1 = (sin * (r - tickLen)).toFixed(2);
       const x2 = (cos * r).toFixed(2),             y2 = (sin * r).toFixed(2);
-      markup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>`;
+      markup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${strokeColor}" stroke-width="1"/>`;
     }
     ringSvg.innerHTML = markup;
-  }
+  });
 
   // ── Contact form interaction ──
   const contactForm = document.getElementById('contactForm');
@@ -1644,17 +1645,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
+  let homeAnchorWidth = 0, homeAnchorHeight = 0, homeAnchorLeftOffset = 0, homeAnchorTopOffset = 0;
+  function cacheHomeDimensions() {
+    const ar = homeAnchor.getBoundingClientRect();
+    const sRect = homeSection.getBoundingClientRect();
+    homeAnchorWidth = ar.width;
+    homeAnchorHeight = ar.height;
+    // Caches positions relative to the parent section's top-left, which is completely scroll-invariant!
+    homeAnchorLeftOffset = ar.left - sRect.left;
+    homeAnchorTopOffset = ar.top - sRect.top;
+  }
+
   function updateHomeCard() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const ar    = homeAnchor.getBoundingClientRect();
-    const sRect = homeSection.getBoundingClientRect();
 
     const t  = ease(Math.max(0, Math.min(1, (scrollProg - .05) / .50)));
-    const cW = lerp(ar.width,            vw, t);
-    const cH = lerp(ar.height,           vh, t);
-    const cX = lerp(ar.left - sRect.left, 0, t);
-    const cY = lerp(ar.top  - sRect.top,  0, t);
+    const cW = lerp(homeAnchorWidth,            vw, t);
+    const cH = lerp(homeAnchorHeight,           vh, t);
+    const cX = lerp(homeAnchorLeftOffset, 0, t);
+    const cY = lerp(homeAnchorTopOffset,  0, t);
     const cR = lerp(12, 0, t);
 
     homeCard.style.width        = cW + 'px';
@@ -1755,8 +1765,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  setTimeout(() => { homeCard.style.opacity = '1'; updateHomeCard(); }, 150);
-  window.addEventListener('resize', updateHomeCard);
+  setTimeout(() => { 
+    homeCard.style.opacity = '1'; 
+    cacheHomeDimensions();
+    updateHomeCard(); 
+  }, 150);
+  window.addEventListener('resize', () => {
+    cacheHomeDimensions();
+    updateHomeCard();
+  });
 
   const homeFsClose = document.getElementById('home-fs-close');
   if (homeFsClose) {
@@ -1815,18 +1832,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
+  let aboutAnchorWidth = 0, aboutAnchorHeight = 0, aboutAnchorLeftOffset = 0, aboutAnchorTopOffset = 0;
+  function cacheAboutDimensions() {
+    const ar = aboutAnchor.getBoundingClientRect();
+    const sRect = aboutSection.getBoundingClientRect();
+    aboutAnchorWidth = ar.width;
+    aboutAnchorHeight = ar.height;
+    // Caches positions relative to the parent section's top-left, which is completely scroll-invariant!
+    aboutAnchorLeftOffset = ar.left - sRect.left;
+    aboutAnchorTopOffset = ar.top - sRect.top;
+  }
+
   function updateAboutCard() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const ar    = aboutAnchor.getBoundingClientRect();
-    const sRect = aboutSection.getBoundingClientRect();
-
     const t  = ease(Math.max(0, Math.min(1, (scrollProg - .05) / .50)));
-    const cW = lerp(ar.width,              vw, t);
-    const cH = lerp(ar.height,             vh, t);
-    const cX = lerp(ar.left - sRect.left,   0, t);
-    const cY = lerp(ar.top  - sRect.top,    0, t);
+    const cW = lerp(aboutAnchorWidth,            vw, t);
+    const cH = lerp(aboutAnchorHeight,           vh, t);
+    const cX = lerp(aboutAnchorLeftOffset, 0, t);
+    const cY = lerp(aboutAnchorTopOffset,  0, t);
     const cR = lerp(12, 0, t);
 
     aboutCard.style.width        = cW + 'px';
@@ -1914,8 +1939,6 @@ document.addEventListener('DOMContentLoaded', () => {
       trigger: aboutSection,
       start: 'top top',
       end: '+=900',
-      pin: true,
-      pinSpacing: true,
       onUpdate: self => {
         targetProg = self.progress;
         if (!rafId) rafId = requestAnimationFrame(smoothStep);
@@ -1923,8 +1946,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  setTimeout(() => { aboutCard.style.opacity = '1'; updateAboutCard(); }, 150);
-  window.addEventListener('resize', updateAboutCard);
+  setTimeout(() => { 
+    aboutCard.style.opacity = '1'; 
+    cacheAboutDimensions();
+    updateAboutCard(); 
+  }, 150);
+  window.addEventListener('resize', () => {
+    cacheAboutDimensions();
+    updateAboutCard();
+  });
 
   const aboutFsClose = document.getElementById('about-fs-close');
   if (aboutFsClose) {
